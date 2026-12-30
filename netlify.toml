@@ -1,0 +1,26 @@
+# Still PWA - static site, no build step.
+# Headers keep the service worker and page fresh so updates are picked up
+# promptly; the service worker itself provides offline reading.
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Service-Worker-Allowed = "/"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Content-Type = "application/json"
+    Cache-Control = "no-cache"
