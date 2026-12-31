@@ -3,7 +3,7 @@
    Bill is never trapped on a stale version), cache-first for the static
    assets, cache fallback everywhere so reading works fully offline after
    the first load. Bump CACHE_VERSION when assets change. */
-const CACHE_VERSION = 'still-pwa-v9';
+const CACHE_VERSION = 'still-pwa-v11';
 const PRECACHE = [
   './',
   './index.html',
@@ -22,7 +22,6 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_VERSION)
       .then((cache) => cache.addAll(PRECACHE))
-      .then(() => self.skipWaiting())
   );
 });
 
@@ -69,4 +68,9 @@ self.addEventListener('fetch', (event) => {
       return cached || network;
     })
   );
+});
+
+// The page shows an "update ready" notice; Refresh posts SKIP_WAITING.
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
