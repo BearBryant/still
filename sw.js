@@ -3,7 +3,7 @@
    Bill is never trapped on a stale version), cache-first for the static
    assets, cache fallback everywhere so reading works fully offline after
    the first load. Bump CACHE_VERSION when assets change. */
-const CACHE_VERSION = 'still-pwa-v6';
+const CACHE_VERSION = 'still-pwa-v9';
 const PRECACHE = [
   './',
   './index.html',
